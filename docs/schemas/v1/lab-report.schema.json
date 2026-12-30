@@ -1,0 +1,50 @@
+{
+  "$id": "urn:hostforge:schema:v1:lab-report",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Report",
+  "type": "object",
+  "properties": {
+    "accepted_mutations": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "passed_baselines": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "rejected_mutations": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "const": 1,
+      "minimum": 0
+    },
+    "status": {
+      "$ref": "#/$defs/Status"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "passed_baselines",
+    "accepted_mutations",
+    "rejected_mutations"
+  ],
+  "$defs": {
+    "Status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "cancelled",
+        "baseline_failed"
+      ]
+    }
+  }
+}

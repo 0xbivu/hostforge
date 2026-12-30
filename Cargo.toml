@@ -1,0 +1,43 @@
+[workspace]
+members = ["crates/hostforge-binary"]
+resolver = "3"
+
+[package]
+name = "hostforge"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Portable, offline security assessment and evidence correlation"
+license = "MIT"
+authors = ["0xbivu"]
+repository = "https://github.com/0xbivu/hostforge"
+
+[dependencies]
+hostforge-binary = { path = "crates/hostforge-binary" }
+anyhow = "1"
+clap = { version = "4.6", features = ["derive"] }
+clap_complete = "4.6"
+csv = "1.4"
+ctrlc = "3.5"
+debversion = { version = "0.5.6", default-features = false }
+schemars = "1.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.11"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1.1", features = ["fs", "thread"] }
+
+[target.'cfg(any(target_os = "macos", target_os = "ios", target_os = "android"))'.dependencies]
+rustix = { version = "1.1", features = ["system"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-registry = "0.101"
+windows-version = "0.101"
+
+[dev-dependencies]
+proptest = { version = "1", default-features = false, features = ["std"] }
+tempfile = "3"

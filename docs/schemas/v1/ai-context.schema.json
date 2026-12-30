@@ -1,0 +1,104 @@
+{
+  "$id": "urn:hostforge:schema:v1:ai-context",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AiContext",
+  "type": "object",
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AiFinding"
+      }
+    },
+    "handling": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "const": 1,
+      "minimum": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "handling",
+    "findings"
+  ],
+  "$defs": {
+    "AiFinding": {
+      "type": "object",
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/Classification"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "string"
+        },
+        "remediation": {
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "validation_status": {
+          "$ref": "#/$defs/ValidationStatus"
+        }
+      },
+      "required": [
+        "classification",
+        "validation_status",
+        "severity",
+        "confidence",
+        "evidence_refs",
+        "remediation",
+        "limitations"
+      ]
+    },
+    "Classification": {
+      "type": "string",
+      "enum": [
+        "confirmed_configuration_weakness",
+        "potential_known_vulnerability",
+        "independently_validated_defect",
+        "insufficient_evidence"
+      ]
+    },
+    "Confidence": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "Severity": {
+      "type": "string",
+      "enum": [
+        "informational",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "ValidationStatus": {
+      "type": "string",
+      "enum": [
+        "configuration_observed",
+        "advisory_correlated",
+        "independently_validated",
+        "inconclusive"
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.elf binary
+*.macho binary
+*.pe binary
+*.universal binary
+*.sig binary
+*.pub binary

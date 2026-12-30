@@ -1,0 +1,121 @@
+{
+  "$id": "urn:hostforge:schema:v1:exposure-graph",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Graph",
+  "type": "object",
+  "properties": {
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Edge"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Node"
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "const": 1,
+      "minimum": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "nodes",
+    "edges"
+  ],
+  "$defs": {
+    "Basis": {
+      "type": "string",
+      "enum": [
+        "directly_observed",
+        "inferred_association",
+        "potential_impact",
+        "unverified_assumption"
+      ]
+    },
+    "Edge": {
+      "type": "object",
+      "properties": {
+        "basis": {
+          "$ref": "#/$defs/Basis"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relationship": {
+          "$ref": "#/$defs/Relationship"
+        },
+        "source": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "relationship",
+        "basis",
+        "evidence_refs"
+      ]
+    },
+    "Node": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/NodeKind"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "label"
+      ]
+    },
+    "NodeKind": {
+      "type": "string",
+      "enum": [
+        "system",
+        "component",
+        "finding",
+        "advisory",
+        "security_mitigation",
+        "evidence",
+        "potential_impact",
+        "remediation",
+        "coverage_gap",
+        "binary_artifact",
+        "validation"
+      ]
+    },
+    "Relationship": {
+      "type": "string",
+      "enum": [
+        "observed_on",
+        "input_for",
+        "concerns",
+        "supported_by",
+        "references",
+        "assesses",
+        "may_lead_to",
+        "addressed_by",
+        "lacks_evidence"
+      ]
+    }
+  }
+}

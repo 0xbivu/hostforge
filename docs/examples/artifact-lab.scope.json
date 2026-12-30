@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "profile": "custom",
+  "asset_id": "local-artifact-review",
+  "checks": ["binary.static", "lab.parser_regression"],
+  "permissions": ["artifact_read", "lab_result_read"],
+  "budget": {
+    "max_checks": 2,
+    "max_input_bytes": 33558528,
+    "max_duration_ms": 30000
+  }
+}

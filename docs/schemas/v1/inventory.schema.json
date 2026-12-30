@@ -1,0 +1,77 @@
+{
+  "$id": "urn:hostforge:schema:v1:inventory",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Inventory",
+  "type": "object",
+  "properties": {
+    "collected_at": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Package"
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "const": 1,
+      "minimum": 0
+    },
+    "source": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "collected_at",
+    "source",
+    "packages"
+  ],
+  "$defs": {
+    "Package": {
+      "type": "object",
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/PackageIdentity"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "identity",
+        "version"
+      ]
+    },
+    "PackageIdentity": {
+      "type": "object",
+      "properties": {
+        "architecture": {
+          "type": "string"
+        },
+        "distribution": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "release": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "distribution",
+        "release",
+        "architecture",
+        "package"
+      ]
+    }
+  }
+}

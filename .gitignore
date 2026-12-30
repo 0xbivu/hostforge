@@ -1,0 +1,7 @@
+/target/
+/hostforge-results*/
+/lab-result.json
+.env
+.env.local
+/tests/__pycache__/
+*.profraw

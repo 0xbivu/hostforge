@@ -1,0 +1,180 @@
+{
+  "$id": "urn:hostforge:schema:v1:advisories",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Snapshot",
+  "type": "object",
+  "properties": {
+    "advisories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Advisory"
+      }
+    },
+    "expires_at": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    },
+    "issued_at": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    },
+    "license": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "const": 1,
+      "minimum": 0
+    },
+    "source": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "publisher",
+    "source",
+    "license",
+    "issued_at",
+    "expires_at",
+    "advisories"
+  ],
+  "$defs": {
+    "Advisory": {
+      "type": "object",
+      "properties": {
+        "cwe": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "id": {
+          "type": "string"
+        },
+        "identity": {
+          "$ref": "#/$defs/PackageIdentity"
+        },
+        "policy": {
+          "$ref": "#/$defs/VendorPolicy"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "vendor_reference": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "cwe",
+        "vendor_reference",
+        "identity",
+        "severity",
+        "policy"
+      ]
+    },
+    "PackageIdentity": {
+      "type": "object",
+      "properties": {
+        "architecture": {
+          "type": "string"
+        },
+        "distribution": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "release": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "distribution",
+        "release",
+        "architecture",
+        "package"
+      ]
+    },
+    "Severity": {
+      "type": "string",
+      "enum": [
+        "informational",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "VendorPolicy": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "fixed": {
+              "type": "string"
+            },
+            "introduced": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kind": {
+              "type": "string",
+              "const": "dpkg_fixed"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "fixed"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "exact_affected"
+            },
+            "versions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "versions"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "not_affected"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ]
+        }
+      ]
+    }
+  }
+}

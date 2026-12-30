@@ -1,0 +1,52 @@
+{
+  "$id": "urn:hostforge:schema:v1:coverage",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Array_of_Coverage",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Coverage"
+  },
+  "$defs": {
+    "Coverage": {
+      "type": "object",
+      "properties": {
+        "check_id": {
+          "type": "string"
+        },
+        "check_version": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "detail": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "check_id",
+        "check_version",
+        "status",
+        "detail"
+      ]
+    },
+    "Status": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "findings",
+        "not_applicable",
+        "unsupported",
+        "out_of_scope",
+        "profile_skipped",
+        "blocked",
+        "budget_skipped",
+        "cancelled",
+        "inconclusive"
+      ]
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "$id": "urn:hostforge:schema:v1:finding",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Finding",
+  "type": "object",
+  "properties": {
+    "advisory_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "affected_component": {
+      "type": "string"
+    },
+    "assessed_at": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    },
+    "check_id": {
+      "type": "string"
+    },
+    "check_version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "classification": {
+      "$ref": "#/$defs/Classification"
+    },
+    "confidence": {
+      "$ref": "#/$defs/Confidence"
+    },
+    "cwe": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "id": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "string"
+    },
+    "mitigations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "observation": {
+      "type": "string"
+    },
+    "platform": {
+      "$ref": "#/$defs/Platform"
+    },
+    "potential_impact": {
+      "type": "string"
+    },
+    "remediation": {
+      "type": "string"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "validation_status": {
+      "$ref": "#/$defs/ValidationStatus"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "check_id",
+    "check_version",
+    "affected_component",
+    "classification",
+    "validation_status",
+    "severity",
+    "confidence",
+    "observation",
+    "evidence_refs",
+    "assessed_at",
+    "platform",
+    "cwe",
+    "mitigations",
+    "potential_impact",
+    "remediation",
+    "limitations"
+  ],
+  "$defs": {
+    "Classification": {
+      "type": "string",
+      "enum": [
+        "confirmed_configuration_weakness",
+        "potential_known_vulnerability",
+        "independently_validated_defect",
+        "insufficient_evidence"
+      ]
+    },
+    "Confidence": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "Platform": {
+      "type": "object",
+      "properties": {
+        "architecture": {
+          "type": "string"
+        },
+        "os": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "os",
+        "architecture"
+      ]
+    },
+    "Severity": {
+      "type": "string",
+      "enum": [
+        "informational",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "ValidationStatus": {
+      "type": "string",
+      "enum": [
+        "configuration_observed",
+        "advisory_correlated",
+        "independently_validated",
+        "inconclusive"
+      ]
+    }
+  }
+}

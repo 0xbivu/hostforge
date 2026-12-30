@@ -1,0 +1,51 @@
+{
+  "$id": "urn:hostforge:schema:v1:validation-results",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Array_of_ValidationResult",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/ValidationResult"
+  },
+  "$defs": {
+    "Status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "cancelled",
+        "baseline_failed"
+      ]
+    },
+    "ValidationMethod": {
+      "type": "string",
+      "enum": [
+        "synthetic_parser_regression"
+      ]
+    },
+    "ValidationResult": {
+      "type": "object",
+      "properties": {
+        "evidence_ref": {
+          "type": "string"
+        },
+        "method": {
+          "$ref": "#/$defs/ValidationMethod"
+        },
+        "observed_at": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "evidence_ref",
+        "observed_at",
+        "method",
+        "status"
+      ]
+    }
+  }
+}

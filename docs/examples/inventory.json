@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "collected_at": 1767225600,
+  "source": "synthetic-inventory",
+  "packages": [{
+    "identity": {
+      "distribution": "fixture-debian",
+      "release": "12",
+      "architecture": "amd64",
+      "package": "hostforge-demo"
+    },
+    "version": "1:1.2-1+deb12u1"
+  }]
+}

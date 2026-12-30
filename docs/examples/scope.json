@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "profile": "quick",
+  "asset_id": "example-local-system",
+  "checks": ["platform.runtime"],
+  "permissions": ["runtime_metadata"],
+  "budget": {
+    "max_checks": 4,
+    "max_input_bytes": 0,
+    "max_duration_ms": 30000
+  }
+}

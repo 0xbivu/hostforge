@@ -1,0 +1,24 @@
+[package]
+name = "hostforge-binary"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+authors = ["0xbivu"]
+description = "Static binary inspection and synthetic parser tests for HostForge"
+repository = "https://github.com/0xbivu/hostforge"
+
+[dependencies]
+authenticode = { version = "0.7", features = ["object"] }
+object = { version = "0.41", default-features = false, features = ["read_core", "elf", "pe", "macho", "std"] }
+iced-x86 = { version = "1.22", default-features = false, features = ["std", "decoder", "intel"] }
+schemars = "1.2"
+serde = { version = "1", features = ["derive"] }
+sha2 = { version = "0.11", features = ["oid"] }
+yaxpeax-arch = { version = "0.3.4", default-features = false, features = ["std"] }
+yaxpeax-arm = { version = "0.5", default-features = false, features = ["std", "fmt"] }
+ed25519-dalek = { version = "3.0.0", default-features = false }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"

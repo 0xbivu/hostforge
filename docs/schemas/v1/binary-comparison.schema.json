@@ -1,0 +1,80 @@
+{
+  "$id": "urn:hostforge:schema:v1:binary-comparison",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Comparison",
+  "type": "object",
+  "properties": {
+    "after": {
+      "$ref": "#/$defs/ArtifactIdentity"
+    },
+    "before": {
+      "$ref": "#/$defs/ArtifactIdentity"
+    },
+    "changed_fields": {
+      "description": "Fields that differ in the two bounded reports.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "identical_bytes": {
+      "type": "boolean"
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "const": 1,
+      "minimum": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "identical_bytes",
+    "before",
+    "after",
+    "changed_fields"
+  ],
+  "$defs": {
+    "ArtifactIdentity": {
+      "type": "object",
+      "properties": {
+        "images": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ImageIdentity"
+          }
+        },
+        "sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha256",
+        "images"
+      ]
+    },
+    "ImageIdentity": {
+      "type": "object",
+      "properties": {
+        "architecture": {
+          "type": "string"
+        },
+        "build_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "architecture"
+      ]
+    }
+  }
+}

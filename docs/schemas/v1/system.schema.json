@@ -1,0 +1,150 @@
+{
+  "$id": "urn:hostforge:schema:v1:system",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SystemReport",
+  "type": "object",
+  "properties": {
+    "assessed_at": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    },
+    "platform": {
+      "$ref": "#/$defs/Platform"
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "const": 1,
+      "minimum": 0
+    },
+    "scope": {
+      "$ref": "#/$defs/Scope"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "assessed_at",
+    "platform",
+    "scope"
+  ],
+  "$defs": {
+    "Budget": {
+      "type": "object",
+      "properties": {
+        "max_checks": {
+          "type": "integer",
+          "format": "uint32",
+          "maximum": 1024,
+          "minimum": 1
+        },
+        "max_duration_ms": {
+          "type": "integer",
+          "format": "uint64",
+          "maximum": 600000,
+          "minimum": 1
+        },
+        "max_input_bytes": {
+          "type": "integer",
+          "format": "uint64",
+          "maximum": 67108864,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "max_checks",
+        "max_input_bytes",
+        "max_duration_ms"
+      ]
+    },
+    "Permission": {
+      "type": "string",
+      "enum": [
+        "runtime_metadata",
+        "kernel_policy",
+        "advisory_inputs",
+        "package_inventory",
+        "permission_metadata",
+        "kernel_module_inventory",
+        "artifact_read",
+        "lab_result_read",
+        "service_inventory",
+        "account_policy",
+        "logging_policy"
+      ]
+    },
+    "Platform": {
+      "type": "object",
+      "properties": {
+        "architecture": {
+          "type": "string"
+        },
+        "os": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "os",
+        "architecture"
+      ]
+    },
+    "Profile": {
+      "type": "string",
+      "enum": [
+        "quick",
+        "standard",
+        "deep",
+        "research_laboratory",
+        "custom",
+        "retest"
+      ]
+    },
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "asset_id": {
+          "type": "string"
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 1024,
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Permission"
+          },
+          "uniqueItems": true
+        },
+        "profile": {
+          "$ref": "#/$defs/Profile"
+        },
+        "schema_version": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "profile",
+        "asset_id",
+        "checks",
+        "permissions",
+        "budget"
+      ]
+    }
+  }
+}

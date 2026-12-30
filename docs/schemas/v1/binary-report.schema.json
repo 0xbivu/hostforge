@@ -1,0 +1,526 @@
+{
+  "$id": "urn:hostforge:schema:v1:binary-report",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BinaryReport",
+  "type": "object",
+  "properties": {
+    "format": {
+      "$ref": "#/$defs/Format"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Image"
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "const": 1,
+      "minimum": 0
+    },
+    "sha256": {
+      "type": "string"
+    },
+    "size": {
+      "type": "integer",
+      "format": "uint",
+      "minimum": 0
+    },
+    "verified_ed25519_key_sha256": {
+      "description": "Fingerprint of the supplied public key after successful detached verification.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "format",
+    "size",
+    "sha256",
+    "images"
+  ],
+  "$defs": {
+    "Disassembly": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "disabled"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "unsupported_architecture"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "no_code"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "instructions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Instruction"
+              }
+            },
+            "status": {
+              "type": "string",
+              "const": "invalid_instruction"
+            }
+          },
+          "required": [
+            "status",
+            "instructions"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "instructions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Instruction"
+              }
+            },
+            "status": {
+              "type": "string",
+              "const": "decoded"
+            }
+          },
+          "required": [
+            "status",
+            "instructions"
+          ]
+        }
+      ]
+    },
+    "Export": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 0
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ordinal": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        }
+      }
+    },
+    "Format": {
+      "type": "string",
+      "enum": [
+        "elf",
+        "pe",
+        "mach_o",
+        "universal_mach_o"
+      ]
+    },
+    "Image": {
+      "type": "object",
+      "properties": {
+        "architecture": {
+          "type": "string"
+        },
+        "bits": {
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "build_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "disassembly": {
+          "$ref": "#/$defs/Disassembly"
+        },
+        "entry": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 0
+        },
+        "exports": {
+          "$ref": "#/$defs/Table4"
+        },
+        "file_offset": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StaticFinding"
+          }
+        },
+        "imports": {
+          "$ref": "#/$defs/Table3"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "little_endian": {
+          "type": "boolean"
+        },
+        "mitigations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Mitigation"
+          }
+        },
+        "sections": {
+          "$ref": "#/$defs/Table"
+        },
+        "segments": {
+          "$ref": "#/$defs/Table"
+        },
+        "size": {
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        },
+        "symbols": {
+          "$ref": "#/$defs/Table2"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "architecture",
+        "bits",
+        "little_endian",
+        "kind",
+        "file_offset",
+        "size",
+        "sections",
+        "segments",
+        "symbols",
+        "imports",
+        "exports",
+        "mitigations",
+        "findings",
+        "disassembly"
+      ]
+    },
+    "Import": {
+      "type": "object",
+      "properties": {
+        "library": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ordinal": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        }
+      }
+    },
+    "Instruction": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "address",
+        "size",
+        "text"
+      ]
+    },
+    "Mitigation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/Observation"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "source"
+      ]
+    },
+    "Observation": {
+      "type": "string",
+      "enum": [
+        "present",
+        "absent",
+        "inconclusive",
+        "not_applicable"
+      ]
+    },
+    "Region": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "executable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "file_range": {
+          "description": "Offset and length relative to the image slice.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0
+            },
+            {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0
+            }
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "writable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "address",
+        "size"
+      ]
+    },
+    "StaticFinding": {
+      "type": "object",
+      "properties": {
+        "evidence": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "remediation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "remediation"
+      ]
+    },
+    "Symbol": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string"
+        },
+        "size": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "undefined": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "address",
+        "size",
+        "undefined"
+      ]
+    },
+    "Table": {
+      "type": "object",
+      "properties": {
+        "incomplete": {
+          "type": "boolean"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Region"
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rows",
+        "truncated",
+        "incomplete"
+      ]
+    },
+    "Table2": {
+      "type": "object",
+      "properties": {
+        "incomplete": {
+          "type": "boolean"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Symbol"
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rows",
+        "truncated",
+        "incomplete"
+      ]
+    },
+    "Table3": {
+      "type": "object",
+      "properties": {
+        "incomplete": {
+          "type": "boolean"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Import"
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rows",
+        "truncated",
+        "incomplete"
+      ]
+    },
+    "Table4": {
+      "type": "object",
+      "properties": {
+        "incomplete": {
+          "type": "boolean"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Export"
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rows",
+        "truncated",
+        "incomplete"
+      ]
+    }
+  }
+}

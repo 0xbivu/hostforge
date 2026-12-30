@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "profile": "standard",
+  "asset_id": "authorized-local-asset",
+  "checks": [
+    "platform.runtime",
+    "platform.kernel_release",
+    "linux.os_release",
+    "linux.inventory.dpkg",
+    "linux.inventory.kernel_modules",
+    "linux.inventory.builtin_kernel_modules",
+    "linux.inventory.systemd_service_files",
+    "linux.inventory.systemd_service_states",
+    "linux.kernel.aslr",
+    "linux.kernel.dmesg",
+    "unix.permissions.account_files",
+    "linux.accounts.shadow_aging_defaults",
+    "linux.logging.journald_policy"
+  ],
+  "permissions": [
+    "runtime_metadata",
+    "kernel_policy",
+    "package_inventory",
+    "kernel_module_inventory",
+    "service_inventory",
+    "permission_metadata",
+    "account_policy",
+    "logging_policy"
+  ],
+  "budget": {
+    "max_checks": 13,
+    "max_input_bytes": 28000000,
+    "max_duration_ms": 30000
+  }
+}

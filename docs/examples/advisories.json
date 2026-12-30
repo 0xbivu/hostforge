@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "publisher": "HostForge-example",
+  "source": "https://example.invalid/hostforge/advisories",
+  "license": "MIT",
+  "issued_at": 1767225600,
+  "expires_at": 1767312000,
+  "advisories": [{
+    "id": "HF-DEMO-001",
+    "cwe": ["CWE-20"],
+    "vendor_reference": "https://example.invalid/hostforge/HF-DEMO-001",
+    "identity": {
+      "distribution": "fixture-debian",
+      "release": "12",
+      "architecture": "amd64",
+      "package": "hostforge-demo"
+    },
+    "severity": "medium",
+    "policy": {
+      "kind": "dpkg_fixed",
+      "introduced": "1:1.2-1",
+      "fixed": "1:1.2-1+deb12u2"
+    }
+  }]
+}
