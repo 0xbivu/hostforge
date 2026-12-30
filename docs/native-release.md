@@ -1,5 +1,7 @@
 # HostForge native packages
 
+To install from source on Linux, Windows, or macOS, follow the [installation guide](../INSTALL.md). The steps below cover a portable archive you already have or build yourself.
+
 Download or copy the package for your operating system and architecture. Compare the archive’s SHA-256 with the accompanying checksum from your release source. On Linux, run `sha256sum -c <archive>.sha256` in the directory containing both files. On macOS, use `shasum -a 256 -c <archive>.sha256`. On Windows, compare the result of `Get-FileHash <archive> -Algorithm SHA256` with the hex digest in the checksum file.
 
 Extract the archive to a local directory or removable storage. Open a terminal and run the extracted `./hostforge --help` on Linux or macOS, or `.\hostforge.exe --help` on Windows. Unix filesystems must permit execution. Use `doctor` to report the runtime target and `capabilities` to list available checks. Assessments take an explicit scope file and a fresh output directory.

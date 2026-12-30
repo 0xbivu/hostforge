@@ -4,16 +4,28 @@ HostForge is a portable Rust CLI for offline security assessments. Give it a sco
 
 **Linux x86-64** has been tested natively. Linux ARM64 and Windows x86-64 have emulation coverage. See the [platform matrix](PLATFORM_SUPPORT.md) for individual checks, permissions, and other build targets.
 
-## First assessment
+## Installation
 
-Use Rust and Cargo 1.88 or newer from the repository root. The first build needs access to the locked dependencies. With those dependencies cached, add `--offline` to the build command.
+[Linux](INSTALL.md#linux) · [Windows](INSTALL.md#windows) · [macOS](INSTALL.md#macos) · [Portable and offline](INSTALL.md#portable-and-offline) · [Mobile support](INSTALL.md#mobile-support)
+
+Install from source with Git, Rust and Cargo 1.88 or newer, and a native linker. See the [installation guide](INSTALL.md) for prerequisites, troubleshooting, and removal. If you already have the source, open its root directory and start at the Cargo command.
 
 ```sh
-cargo build --release --locked
-./target/release/hostforge doctor
-./target/release/hostforge capabilities
-./target/release/hostforge assess --scope docs/examples/scope.json --output hostforge-results
-./target/release/hostforge validate hostforge-results
+git clone https://github.com/0xbivu/hostforge.git
+cd hostforge
+cargo install --path . --locked
+hostforge version
+hostforge doctor
+```
+
+## First assessment
+
+Run from the source directory so the example scope is available. These commands also work in PowerShell.
+
+```sh
+hostforge capabilities
+hostforge assess --scope docs/examples/scope.json --output hostforge-results
+hostforge validate hostforge-results
 ```
 
 The [starter scope](docs/examples/scope.json) authorizes one observation of the runtime OS and CPU architecture. Expect `Bundle valid. 0 findings and 1 evidence record.` from validation. Open `hostforge-results/summary.md` for the human-readable report and `coverage.json` to see which checks ran. A skipped check gives no assurance about the system.
@@ -24,7 +36,7 @@ For a removable drive, copy the executable and scope to a trusted directory. See
 
 ## Review and retest
 
-The commands below use `hostforge` on your path. From a source build, substitute `./target/release/hostforge`.
+The commands below use `hostforge` on your path. For a local build without installation, substitute `./target/release/hostforge` or `.\target\release\hostforge.exe`.
 
 ```sh
 hostforge findings hostforge-results --json
